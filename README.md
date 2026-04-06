@@ -1,4 +1,4 @@
-# DOCA DMA Host Sample — Instrumented for Latency Profiling
+# DOCA DMA Host Sample - Instrumented for Latency Profiling
 
 A hands-on demonstration of **NVIDIA DOCA DMA** host-side setup, enhanced with 
 sub-millisecond timing instrumentation to profile the PCIe memory-registration 
@@ -28,7 +28,7 @@ This repository contains the **host side** only.
 
 All timing uses `clock_gettime(CLOCK_MONOTONIC)`, the POSIX-standard monotonic 
 clock. It is the correct choice because:
-- It is **unaffected by NTP or wall-clock adjustments** — no sudden jumps
+- It is **unaffected by NTP or wall-clock adjustments** - no sudden jumps
 - It has **nanosecond resolution** on Linux
 - It is **async-signal-safe** (safe even in signal handlers)
 
@@ -39,7 +39,7 @@ clock. It is the correct choice because:
 | **`t_setup_start`** | Captured before `allocate_dma_host_resources()`. Anchors the total host setup time. |
 | **`doca_mmap_export_pci` duration** | The most hardware-intensive host-side operation. This call drives the kernel driver to pin the buffer pages, populate IOMMU tables for PCIe access, and produce the opaque export descriptor. On real hardware this is the dominant latency term. |
 | **`save_config_info_to_files` duration** | Time spent serialising the export descriptor and buffer metadata to disk. Pure I/O overhead, useful to distinguish from driver latency in a profile. |
-| **Total setup time** | `t_setup_end − t_setup_start` — spans everything from resource allocation to files written. The single most useful number for end-to-end benchmarking. |
+| **Total setup time** | `t_setup_end − t_setup_start` - spans everything from resource allocation to files written. The single most useful number for end-to-end benchmarking. |
 
 ### Log output added
 
@@ -69,7 +69,7 @@ container running on QEMU/ARM64 emulation** (WSL2 host). In this environment:
   PCIe device to open (`/dev/infiniband/` or equivalent will be absent)
 
 This is expected and documented. The project goal is **demonstrating well-
-structured, production-quality DOCA code** — not running a DMA transfer in 
+structured, production-quality DOCA code** - not running a DMA transfer in 
 emulation.
 
 ### On real hardware, the expected flow is:
@@ -110,15 +110,15 @@ dma_copy_host/
 
 ## Skills Demonstrated
 
-- **NVIDIA DOCA SDK** — `doca_mmap`, `doca_mmap_export_pci`, `doca_dev`, resource 
+- **NVIDIA DOCA SDK** - `doca_mmap`, `doca_mmap_export_pci`, `doca_dev`, resource 
   lifecycle management
-- **POSIX real-time clocks** — `CLOCK_MONOTONIC` with nanosecond resolution, 
+- **POSIX real-time clocks** - `CLOCK_MONOTONIC` with nanosecond resolution, 
   correct elapsed-time arithmetic
-- **PCIe / DMA architecture** — understanding of host-side memory pinning, IOMMU, 
+- **PCIe / DMA architecture** - understanding of host-side memory pinning, IOMMU, 
   and descriptor-based DMA handoff
-- **Professional C logging** — `DOCA_LOG_INFO`/`DOCA_LOG_ERR` with structured, 
+- **Professional C logging** - `DOCA_LOG_INFO`/`DOCA_LOG_ERR` with structured, 
   human-readable output
-- **Error propagation patterns** — `DOCA_ERROR_PROPAGATE`, `goto`-based cleanup
+- **Error propagation patterns** - `DOCA_ERROR_PROPAGATE`, `goto`-based cleanup
 
 ---
 
